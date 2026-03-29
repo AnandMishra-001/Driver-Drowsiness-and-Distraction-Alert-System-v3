@@ -1,43 +1,70 @@
-## Driver Monitor v3
+## Driver Monitor v3 🚗💤
 
-A real-time drowsiness and microsleep detection system using MediaPipe, Kalman filters, and a time-based scoring algorithm. The system monitors eye behavior, head position, and yawning to detect early signs of driver fatigue and microsleeps.
+An advanced, real-time driver safety application that uses Computer Vision to monitor fatigue levels and alert drivers to prevent accidents. This system focuses on high-fidelity detection through **MediaPipe Face Landmarking** and **Kalman Filter** signal smoothing.
 
-### Features
+-----
 
-- Threaded Camera
-- Adaptive EAR Thresholding
-- Microsleep detection
+### ✨ Key Features
 
-### Installation
+  * **Microsleep Detection:** Differentiates between natural blinks and dangerous microsleeps by tracking sustained eye closure durations.
+  * **Adaptive EAR Thresholding:** The system automatically calibrates the Eye Aspect Ratio (EAR) during the first 5 seconds to adjust for unique eye shapes and lighting conditions.
+  * **Time-Based Drowsiness Scoring:** Uses a sliding 8-second window to measure sustained eye closure, ensuring the system is immune to standard blinking patterns.
+  * **Multi-Factor Alerts:** Detects yawning (Mouth Aspect Ratio), repeated head nodding, and driver distraction (head orientation).
+  * **Threaded Performance:** Utilizes a dedicated camera thread to ensure a lag-free 30 FPS experience by decoupling frame acquisition from model processing.
+  * **Priority-Based Audio:** Features an intelligent audio mixer that prioritizes critical alerts (like microsleeps) over minor alerts (like yawning).
 
-1. Install dependencies:
+-----
 
-   ```bash
-   pip install opencv-python mediapipe pygame numpy gTTS
-   ```
+### 🛠️ Tech Stack
 
-### Crucial Note: Download `face_landmarker.task`
+  * **Vision:** MediaPipe (Face Landmarker), OpenCV
+  * **Audio:** Pygame, gTTS (Google Text-to-Speech)
+  * **Data Science:** NumPy, Kalman Filtering
+  * **Threading:** Python `threading` for high-performance stream handling
 
-This project requires MediaPipe’s `face_landmarker.task` model file. It is too large for standard git tracking in this repository.
+-----
 
-You must:
+### 🚀 Installation & Setup
 
-1. Download `face_landmarker.task` from Google’s MediaPipe/Face Landmarker resources.
-2. Place `face_landmarker.task` in the project root folder (the same folder as `driver_monitor.py`).
+1.  **Clone the repository:**
 
-The script expects the file at:
+    ```bash
+    git clone https://github.com/YOUR_USERNAME/driver-monitor-v3.git
+    cd driver-monitor-v3
+    ```
 
-```python
-MODEL_PATH = "face_landmarker.task"
-```
+2.  **Install dependencies:**
 
-### Usage
+    ```bash
+    pip install opencv-python mediapipe pygame numpy gTTS
+    ```
 
-Run the script from the project root:
+3.  **Download the Model File:**
 
-```bash
-python driver_monitor.py
-```
+      * Download the `face_landmarker.task` file from the [MediaPipe Solutions](https://www.google.com/search?q=https://developers.google.com/mediapipe/solutions/vision/face_landmarker%23models) page.
+      * Place the file in the root directory of this project.
 
-Press `ESC` to quit.
+-----
 
+### 🚦 Usage
+
+1.  **Run the monitor:**
+    ```bash
+    python driver_monitor.py
+    ```
+2.  **Calibration:** Look straight at the camera for the first **5 seconds** while the system establishes your baseline "eyes open" EAR.
+3.  **Indicators:**
+      * **Green/Yellow/Red Bar:** Represents your current EAR relative to the threshold.
+      * **Drowsy %:** Represents the accumulated fatigue score in the current time window.
+4.  **Exit:** Press the `ESC` key at any time to end the session.
+
+-----
+
+### 📂 Project Structure
+
+  * `driver_monitor.py`: The main application logic.
+  * `test_cam.py`: A utility script to verify your camera hardware connection.
+  * `face_landmarker.task`: The MediaPipe model file (User must provide).
+  * `*.mp3`: Auto-generated alert sounds created on the first run.
+
+-----
